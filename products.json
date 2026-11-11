@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Gundam RX-78-2 Ver 3.0",
+    "price": 1000000,
+    "quantity": 10,
+    "image": "https://i.ibb.co/xKf5NS2M/blob.png"
+  },
+  {
+    "name": "Gundam Exia MG",
+    "price": 1250000,
+    "quantity": 5,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Gundam Barbatos Lupus Rex",
+    "price": 980000,
+    "quantity": 12,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Strike Freedom Gundam",
+    "price": 1850000,
+    "quantity": 7,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Unicorn Gundam HD Color",
+    "price": 1600000,
+    "quantity": 4,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Nu Gundam Ver.Ka",
+    "price": 2100000,
+    "quantity": 6,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Sazabi Ver.Ka Special Edition",
+    "price": 2400000,
+    "quantity": 3,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Gundam Wing Zero EW",
+    "price": 1450000,
+    "quantity": 8,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Gundam Astray Red Frame Kai",
+    "price": 1150000,
+    "quantity": 15,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Gundam Dynames MG",
+    "price": 1050000,
+    "quantity": 9,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Gundam Kyrios MG",
+    "price": 1000000,
+    "quantity": 11,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Gundam Virtue MG",
+    "price": 1350000,
+    "quantity": 6,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Freedom Gundam 2.0",
+    "price": 1550000,
+    "quantity": 10,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  },
+  {
+    "name": "Justice Gundam MG",
+    "price": 1400000,
+    "quantity": 7,
+    "image": "https://images.unsplash.com/photo-1563089145-599997674d42?w=500"
+  },
+  {
+    "name": "Gundam Aerial HG",
+    "price": 650000,
+    "quantity": 20,
+    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+  }
+]

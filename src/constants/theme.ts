@@ -26,6 +26,17 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+export const ShopProTheme = {
+  primary: '#2563eb',
+  primaryLight: '#eff6ff',
+  pageBg: '#f8fafc',
+  cardBg: '#ffffff',
+  border: '#e2e8f0',
+  textDark: '#0f172a',
+  textMuted: '#64748b',
+  danger: '#dc2626',
+} as const;
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */

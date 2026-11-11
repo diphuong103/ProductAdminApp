@@ -1,56 +1,60 @@
-# Welcome to your Expo app 👋
+# Mô Hình Store — Admin
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng Expo/React Native quản lý sản phẩm mô hình, dùng Firebase Authentication + Cloud Firestore và imgbb để lưu ảnh. Các route được quản lý bằng Expo Router.
 
-## Get started
+## Cấu trúc chính
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+├── app/                    # Expo Router screens
+├── components/             # Admin layout, dialogs, product UI
+├── features/               # Auth and product state hooks
+├── lib/                    # Firebase, image upload, Excel export
+├── services/               # Firestore CRUD and seed import
+└── types/                  # Product data types
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+The admin app includes product CRUD, stock summaries, search and filters, and Excel export from the product list.
 
-### Other setup steps
+## Dữ liệu sản phẩm
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Mỗi tài liệu trong collection `products` chỉ gồm bốn trường đề bài yêu cầu:
 
-## Learn more
+```json
+{
+  "name": "Mô hình Gundam",
+  "price": 250000,
+  "quantity": 5,
+  "image": "https://i.ibb.co/..."
+}
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+ID do Firestore cấp là document ID, không phải trường bổ sung của sản phẩm.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Cấu hình dịch vụ
 
-## Join the community
+1. Tạo file `.env` cạnh `package.json` dựa trên `.env.example`.
+2. Điền cấu hình Web app của Firebase vào các biến `EXPO_PUBLIC_FIREBASE_*`.
+3. Bật Email/Password trong Firebase Authentication và tạo tài khoản admin.
+4. Tạo API key ImgBB và điền vào `EXPO_PUBLIC_IMGBB_API_KEY` nếu muốn upload ảnh từ app.
+5. Tạo collection Firestore tên `products`. Cấu hình Firestore Rules để chỉ admin đã xác thực được đọc/ghi.
 
-Join our community of developers creating universal apps.
+Không đưa `.env`, service-account JSON hoặc khóa riêng vào GitHub. Firebase Admin SDK credentials chỉ dùng ở backend bảo mật, không dùng trong Expo client.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> Biến `EXPO_PUBLIC_*` được đóng gói trong ứng dụng client. Firebase Web API key không phải khóa quản trị, nhưng imgbb API key cũng có thể bị trích xuất từ app; với triển khai thực tế nên chuyển upload qua backend có kiểm soát.
+
+## Cài đặt và chạy
+
+```bash
+npm install
+npx expo start
+```
+
+Chạy ứng dụng web bằng `npm run web`.
+
+## Kiểm tra mã nguồn
+
+```bash
+npx expo lint
+npx tsc --noEmit
+```

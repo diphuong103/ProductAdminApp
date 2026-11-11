@@ -8,6 +8,8 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.firebase/
+coverage/
 
 # Native
 .kotlin/
@@ -25,19 +27,30 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
 
 # macOS
 .DS_Store
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
 
-example
+/example/
+/note.txt
 
 # generated native folders
 /ios
 /android
+
+# Secrets and signing credentials
+*-firebase-adminsdk-*.json
+firebase-adminsdk*.json
+serviceAccount*.json
+*service-account*.json
+*.pfx
