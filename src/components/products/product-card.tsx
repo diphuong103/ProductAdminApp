@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { ProductRecord } from '@/types/product';
@@ -21,11 +21,11 @@ export function ProductCard({ product, onPress, onDelete, deleting = false }: Pr
   const [imageError, setImageError] = useState(false);
 
   const stockBadge =
-    product.quantity <= 0
+    product.soluong <= 0
       ? { label: 'Hết hàng', color: '#dc2626', bg: '#fef2f2', border: '#fecaca' }
-      : product.quantity <= 5
-        ? { label: `Sắp hết (${product.quantity})`, color: '#b45309', bg: '#fffbeb', border: '#fde68a' }
-        : { label: `Kho: ${product.quantity}`, color: '#047857', bg: '#ecfdf5', border: '#a7f3d0' };
+      : product.soluong <= 5
+        ? { label: `Sắp hết (${product.soluong})`, color: '#b45309', bg: '#fffbeb', border: '#fde68a' }
+        : { label: `Kho: ${product.soluong}`, color: '#047857', bg: '#ecfdf5', border: '#a7f3d0' };
 
   return (
     <Pressable

@@ -1,11 +1,11 @@
 import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  getDocs,
-  writeBatch,
-  updateDoc,
+    addDoc,
+    collection,
+    deleteDoc,
+    doc,
+    getDocs,
+    updateDoc,
+    writeBatch,
 } from 'firebase/firestore';
 
 import { requireFirestore } from '@/lib/firebase';
@@ -52,7 +52,7 @@ export async function importSeedProducts(): Promise<{ created: number; updated: 
     const product: ProductInput = {
       name: raw.name,
       price: raw.price,
-      quantity: raw.quantity,
+      soluong: raw.soluong,
       image: raw.image,
     };
     const existingId = existingByName.get(product.name.trim().toLocaleLowerCase());

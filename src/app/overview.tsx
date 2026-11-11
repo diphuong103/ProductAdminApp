@@ -1,23 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AdminSectionScreen } from '@/components/admin-section-screen';
+import { useNotice } from '@/components/notice-provider';
 import { ShopProTheme } from '@/constants/theme';
 import { useProducts } from '@/features/products/use-products';
-import { getProductQuantity } from '@/types/product';
 import { importSeedProducts } from '@/services/products.service';
-import { useNotice } from '@/components/notice-provider';
+import { getProductsoluong } from '@/types/product';
 
 export default function OverviewScreen() {
   const { products, loading, error } = useProducts();
   const { notify } = useNotice();
   const [importing, setImporting] = useState(false);
-  const totalStock = products.reduce((sum, product) => sum + getProductQuantity(product), 0);
-  const totalValue = products.reduce((sum, product) => sum + getProductQuantity(product) * product.price, 0);
-  const lowStockCount = products.filter((product) => getProductQuantity(product) > 0 && getProductQuantity(product) <= 5).length;
-  const outOfStockCount = products.filter((product) => getProductQuantity(product) <= 0).length;
+  const totalStock = products.reduce((sum, product) => sum + getProductsoluong(product), 0);
+  const totalValue = products.reduce((sum, product) => sum + getProductsoluong(product) * product.price, 0);
+  const lowStockCount = products.filter((product) => getProductsoluong(product) > 0 && getProductsoluong(product) <= 5).length;
+  const outOfStockCount = products.filter((product) => getProductsoluong(product) <= 0).length;
 
   async function handleImport() {
     setImporting(true);

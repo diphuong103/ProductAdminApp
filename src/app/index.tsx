@@ -14,14 +14,14 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
+import { AdminSectionScreen } from '@/components/admin-section-screen';
+import { useNotice } from '@/components/notice-provider';
 import { ProductCard, formatCurrency } from '@/components/products/product-card';
 import { useAuth } from '@/features/auth/use-auth';
 import { useProducts } from '@/features/products/use-products';
+import { downloadProductsExcel } from '@/lib/export-products';
 import { signOutAdmin } from '@/services/auth.service';
 import { removeProduct } from '@/services/products.service';
-import { AdminSectionScreen } from '@/components/admin-section-screen';
-import { useNotice } from '@/components/notice-provider';
-import { downloadProductsExcel } from '@/lib/export-products';
 
 type FilterType = 'all' | 'in_stock' | 'low_stock' | 'out_of_stock';
 type SortType = 'default' | 'price_asc' | 'price_desc' | 'qty_desc';
@@ -83,7 +83,7 @@ export default function ProductsScreen() {
     let outOfStockCount = 0;
 
     for (const p of products) {
-      const qty = Number.isFinite(p.quantity) ? p.quantity : 0;
+      const qty = Number.isFinite(p.soluong) ? p.soluong : 0;
       const price = p.price || 0;
       totalStock += qty;
       totalValue += qty * price;
@@ -363,13 +363,13 @@ function getFilteredProducts(
   const query = searchQuery.trim().toLowerCase();
   if (query) list = list.filter((product) => product.name.toLowerCase().includes(query));
 
-  if (activeFilter === 'in_stock') list = list.filter((product) => product.quantity > 0);
-  if (activeFilter === 'low_stock') list = list.filter((product) => product.quantity > 0 && product.quantity <= 5);
-  if (activeFilter === 'out_of_stock') list = list.filter((product) => product.quantity <= 0);
+  if (activeFilter === 'in_stock') list = list.filter((product) => product.soluong > 0);
+  if (activeFilter === 'low_stock') list = list.filter((product) => product.soluong > 0 && product.soluong <= 5);
+  if (activeFilter === 'out_of_stock') list = list.filter((product) => product.soluong <= 0);
 
   if (activeSort === 'price_asc') list.sort((a, b) => a.price - b.price);
   if (activeSort === 'price_desc') list.sort((a, b) => b.price - a.price);
-  if (activeSort === 'qty_desc') list.sort((a, b) => b.quantity - a.quantity);
+  if (activeSort === 'qty_desc') list.sort((a, b) => b.soluong - a.soluong);
   return list;
 }
 

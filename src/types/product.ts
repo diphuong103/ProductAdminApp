@@ -2,7 +2,7 @@
 export type Product = {
   name: string;
   price: number;
-  quantity: number;
+  soluong: number;
   image: string;
 };
 
@@ -11,23 +11,23 @@ export type ProductRecord = Product & { id: string };
 
 export type ProductInput = Product;
 
-type LegacyProduct = Omit<Partial<Product>, 'quantity'> & {
+type LegacyProduct = Omit<Partial<Product>, 'soluong'> & {
   soluong?: number | string;
-  quantity?: number | string;
+  soluong?: number | string;
 };
 
 export function normalizeProduct(id: string, value: LegacyProduct): ProductRecord {
-  const quantity = Number(value.quantity ?? value.soluong ?? 0);
+  const soluong = Number(value.soluong ?? value.soluong ?? 0);
 
   return {
     id,
     name: typeof value.name === 'string' ? value.name : '',
     price: Number(value.price) || 0,
-    quantity: Number.isFinite(quantity) ? quantity : 0,
+    soluong: Number.isFinite(soluong) ? soluong : 0,
     image: typeof value.image === 'string' ? value.image : '',
   };
 }
 
-export function getProductQuantity(product: ProductRecord): number {
-  return Number.isFinite(product.quantity) ? product.quantity : 0;
+export function getProductsoluong(product: ProductRecord): number {
+  return Number.isFinite(product.soluong) ? product.soluong : 0;
 }

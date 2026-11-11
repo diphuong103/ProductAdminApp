@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
+    ActivityIndicator,
+    Pressable,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
 } from 'react-native';
 
+import { useNotice } from '@/components/notice-provider';
 import type { ProductInput } from '@/types/product';
 import { formatCurrency } from './product-card';
-import { useNotice } from '@/components/notice-provider';
 
 type Props = {
   initialValue?: ProductInput;
@@ -33,8 +33,8 @@ export function ProductForm({
   const { notify } = useNotice();
   const [name, setName] = useState(initialValue?.name ?? '');
   const [price, setPrice] = useState(initialValue?.price ? String(initialValue.price) : '');
-  const [quantity, setQuantity] = useState(
-    initialValue?.quantity !== undefined ? String(initialValue.quantity) : '1'
+  const [soluong, setsoluong] = useState(
+    initialValue?.soluong !== undefined ? String(initialValue.soluong) : '1'
   );
   const [imageUri, setImageUri] = useState(initialValue?.image ?? '');
   const [isLocalImage, setIsLocalImage] = useState(false);
@@ -47,7 +47,7 @@ export function ProductForm({
       /* eslint-disable react-hooks/set-state-in-effect */
       setName(initialValue.name ?? '');
       setPrice(initialValue.price ? String(initialValue.price) : '');
-      setQuantity(initialValue.quantity !== undefined ? String(initialValue.quantity) : '1');
+      setsoluong(initialValue.soluong !== undefined ? String(initialValue.soluong) : '1');
       setImageUri(initialValue.image ?? '');
       setIsLocalImage(false);
       setImageError(false);
@@ -85,9 +85,9 @@ export function ProductForm({
   }
 
   function handleAdjustQty(delta: number) {
-    const current = parseInt(quantity, 10) || 0;
+    const current = parseInt(soluong, 10) || 0;
     const next = Math.max(0, current + delta);
-    setQuantity(String(next));
+    setsoluong(String(next));
   }
 
   function handleAddPrice(increment: number) {
@@ -98,7 +98,7 @@ export function ProductForm({
   function handleSubmit() {
     const trimmedName = name.trim();
     const numPrice = Number(price);
-    const numQty = Number(quantity);
+    const numQty = Number(soluong);
 
     if (!trimmedName) {
       notify('Thiếu thông tin', 'Vui lòng nhập tên mô hình.');
@@ -124,7 +124,7 @@ export function ProductForm({
       {
         name: trimmedName,
         price: numPrice,
-        quantity: numQty,
+        soluong: numQty,
         image: imageUri.trim(),
       },
       isLocalImage ? imageUri : undefined
@@ -310,7 +310,7 @@ export function ProductForm({
           </View>
         </View>
 
-        {/* Product quantity */}
+        {/* Product soluong */}
         <View style={styles.fieldGroup}>
           <Text style={styles.inputLabel}>
             Số lượng tồn kho <Text style={styles.requiredStar}>*</Text>
@@ -323,8 +323,8 @@ export function ProductForm({
             </Pressable>
 
             <TextInput
-              value={quantity}
-              onChangeText={setQuantity}
+              value={soluong}
+              onChangeText={setsoluong}
               keyboardType="number-pad"
               placeholder="0"
               placeholderTextColor="#94a3b8"

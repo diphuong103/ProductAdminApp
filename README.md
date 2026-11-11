@@ -24,7 +24,7 @@ Mỗi tài liệu trong collection `products` chỉ gồm bốn trường đề 
 {
   "name": "Mô hình Gundam",
   "price": 250000,
-  "quantity": 5,
+  "soluong": 5,
   "image": "https://i.ibb.co/..."
 }
 ```

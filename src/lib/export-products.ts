@@ -83,7 +83,7 @@ function createZip(entries: ZipEntry[]): Uint8Array {
 export function downloadProductsExcel(products: ProductRecord[]): void {
   const rows = [
     ['Tên sản phẩm', 'Số lượng'],
-    ...products.map((product) => [product.name, String(product.quantity)]),
+    ...products.map((product) => [product.name, String(product.soluong)]),
   ];
   const sheetRows = rows.map((row, rowIndex) => {
     const cells = row.map((value, columnIndex) => {
